@@ -1,0 +1,209 @@
+{
+  "name": "gold rate",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8bc90095-f277-4a2d-891f-8dbec558ab8d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.gold-api.com/price/XAU",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "86ea61ed-6379-4ef4-84e0-d90243e454d0",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ad70fb4e-03c4-4746-95a2-0b307c990051",
+              "name": "Unique_id",
+              "value": "={{$execution.id}}-{{$itemIndex}}\n",
+              "type": "string"
+            },
+            {
+              "id": "d85887fa-fd69-46ae-b353-f417d3596a20",
+              "name": "Symbol",
+              "value": "={{ $json.symbol }}",
+              "type": "string"
+            },
+            {
+              "id": "f30445f6-f914-4226-aed5-7516a4b27348",
+              "name": "Date_Time",
+              "value": "={{ $json.updatedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "beef5610-e88f-4ce6-a8a3-880b30db853f",
+              "name": "Gold_Rate",
+              "value": "={{ $json.price }}",
+              "type": "number"
+            },
+            {
+              "id": "e7608feb-7e11-4393-a8b6-2d6482466f76",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "291517b4-e01b-4409-9add-1301a4a11a0c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "12-0VP98YFk4UNyEv1nPRfW1YFwuDTCkaaa7nYwnwKKE",
+          "mode": "list",
+          "cachedResultName": "gold rate 2026",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12-0VP98YFk4UNyEv1nPRfW1YFwuDTCkaaa7nYwnwKKE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12-0VP98YFk4UNyEv1nPRfW1YFwuDTCkaaa7nYwnwKKE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "symbol",
+              "displayName": "symbol",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "date_time",
+              "displayName": "date_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "gold_price",
+              "displayName": "gold_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "23026ebc-02dc-4229-9fa8-0f1bb1b0dba0",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PsaKcF0mlZ92yyed",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "75477ccb-89bd-48bf-a767-d8ab6654a2d4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "957dac8fa424a29105f516a99d39241baae2317f562a0225a64fb43d082ac008"
+  },
+  "id": "Vk_ihKnwg4vCrjHVCIiMs",
+  "tags": []
+}
